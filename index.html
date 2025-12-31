@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Besties 2025 Memories</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #2b5876);
+      color: white;
+      text-align: center;
+    }
+
+    .container {
+      padding: 40px 20px;
+      display: none;
+    }
+
+    .login {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    input {
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      margin-top: 10px;
+      width: 260px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #00c6ff;
+      color: #000;
+      font-weight: bold;
+    }
+
+    h1, h2 {
+      margin-bottom: 10px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 12px;
+      border: 3px solid #fff;
+    }
+
+    .gift {
+      margin: 50px auto;
+      width: 120px;
+      height: 120px;
+      background: red;
+      border-radius: 12px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .gift::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 20px;
+      background: gold;
+      top: 50px;
+      left: 0;
+    }
+
+    .gift::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 100%;
+      background: gold;
+      left: 50px;
+      top: 0;
+    }
+
+    .announcement {
+      font-size: 32px;
+      margin-top: 30px;
+      display: none;
+      animation: pop 1s ease-in-out infinite alternate;
+    }
+
+    @keyframes pop {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN PAGE -->
+  <div class="login" id="login">
+    <h1>🔒 Private Memory Site</h1>
+    <p>Enter the secret password</p>
+    <input type="password" id="password" placeholder="Password" />
+    <button onclick="checkPassword()">Enter</button>
+    <p id="error" style="color: #ff8080;"></p>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="container" id="content">
+    <h1>Hi 👋</h1>
+    <h2>These are our memories of 2025 ❤️</h2>
+
+    <p><strong>🎮 First Victory Royale:</strong> Our first Fortnite win together!</p>
+
+    <h2>🧱 Minecraft Memories</h2>
+    <p>Our best moments in Minecraft</p>
+
+    <div class="gallery">
+      <!-- Replace these with your own images -->
+      <img src="Screenshot 2025-09-19 160829.png" />
+      <img src="Screenshot 2025-11-09 190645.png" />
+      <img src="Screenshot 2025-12-31 173311.png" />
+      <img src="Screenshot 2025-12-31 190607.png" />
+    </div>
+
+   
+
+    <h2>🎁 Special Present</h2>
+    <p>Double-click the gift 👇</p>
+
+    <div class="gift" ondblclick="explodeGift()"></div>
+
+    <div class="announcement" id="announcement">🎉 HAPPY NEW YEAR 🎉</div>
+  </div>
+
+  <script>
+    const SECRET_PASSWORD = "sami my bestie";
+
+    function checkPassword() {
+      const input = document.getElementById("password").value;
+      const error = document.getElementById("error");
+
+      if (input === SECRET_PASSWORD) {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("content").style.display = "block";
+      } else {
+        error.textContent = "Wrong password ❌";
+      }
+    }
+
+    function explodeGift() {
+      const gift = document.querySelector('.gift');
+      const announcement = document.getElementById('announcement');
+
+      gift.style.background = 'transparent';
+      gift.style.border = 'none';
+      gift.innerHTML = '💥';
+      gift.style.fontSize = '64px';
+
+      announcement.style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
